@@ -1,0 +1,327 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow,noarchive">
+<meta name="referrer" content="no-referrer">
+<title>Mis programas</title>
+<link rel="icon" href="https://luisfader.github.io/radiofader/app/favicon-32.png">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Alegreya:ital,wght@0,500;0,700;1,500;1,700&family=Alegreya+Sans:wght@400;500;700&display=swap">
+<style>
+:root{color-scheme:dark;--bg:#1d1020;--ink:#fbeef0;--soft:#d9bfc9;--rose:#f2a0ae;--on:#35101f;--line:#ffffff24;--field:#3b1a35}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:76px;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.45 "Alegreya Sans",system-ui,sans-serif;overflow-x:clip;padding-bottom:calc(150px + env(safe-area-inset-bottom,0px))}
+h1,h2,h3{font-family:Alegreya,Georgia,serif;line-height:1.08;margin:0;font-weight:700;text-wrap:balance}
+p{margin:0}img{display:block;max-width:100%}a{color:inherit}
+button,input,select{font:inherit;color:inherit}
+button{cursor:pointer;background:none;border:0;padding:0}
+:focus-visible{outline:3px solid var(--rose);outline-offset:3px}
+[hidden]{display:none!important}
+.in{padding-inline:max(5vw,16px,calc((100vw - 1320px)/2))}
+
+.hero{position:relative;min-height:min(74vh,700px);display:flex;align-items:flex-end;isolation:isolate}
+.hero>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 25%;z-index:-2}
+.hero::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(#1d102000 30%,#1d1020d9 78%,var(--bg))}
+.hero div{padding-block:40px 28px;width:100%}
+h1{font-size:clamp(40px,7vw,76px);font-style:italic}
+.hero p{font-size:19px;margin-top:8px;color:var(--ink)}
+.cta{display:inline-flex;align-items:center;gap:12px;margin-top:18px;min-height:48px;padding:8px 22px 8px 16px;border-radius:99px;background:var(--rose);color:var(--on);font-weight:700;text-align:start}
+.cta svg{flex:none}
+
+nav{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
+nav .in{display:flex;flex-wrap:wrap;gap:4px 22px;align-items:center;padding-block:8px}
+nav a{min-height:44px;display:flex;align-items:center;font-weight:700;text-decoration:none}
+nav a:hover{color:var(--rose)}
+#q{flex:1 1 200px;min-height:44px;border-radius:99px;border:1px solid var(--line);background:var(--field);padding:0 18px}
+#q::placeholder{color:var(--soft)}
+nav label{display:flex;gap:9px;align-items:center;min-height:44px}
+input[type=checkbox]{width:20px;height:20px;accent-color:var(--rose)}
+
+.lang{padding-block:clamp(36px,5vw,68px);background:var(--c)}
+.es{--c:#5a1a2b}.it{--c:#1c2c63}.ru{--c:#12433f}
+.lang header{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 18px;margin-bottom:24px}
+h2{font-size:clamp(34px,4.6vw,52px)}
+.lang header p{color:#ffffffd0}
+.grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:30px 22px}
+.card{position:relative;display:flex;flex-direction:column}
+.card:first-child{grid-column:span 2;grid-row:span 2}
+.pic{position:relative;aspect-ratio:3/2;border-radius:10px;overflow:hidden;background:#0004}
+.card:first-child .pic{flex:1 1 auto}
+.pic img{width:100%;height:100%;object-fit:cover;transition:transform .5s}
+.card:first-child .pic img{position:absolute;inset:0}
+.card:hover .pic img{transform:scale(1.035)}
+.card h3{font-size:22px;margin-top:12px}
+.card:first-child h3{font-size:clamp(26px,3vw,36px)}
+.card h3 a{text-decoration:none}
+.card h3 a::after{content:"";position:absolute;inset:0;border-radius:10px}
+.card p{color:#ffffffd9;font-size:16px;margin-top:4px}
+.card .meta{font-size:15px;color:#ffffffb8}
+.play{flex:none;width:46px;height:46px;border-radius:50%;background:var(--rose);color:var(--on);display:grid;place-items:center}
+.play:hover{background:#ffc0ca}
+.pic .play{position:absolute;right:10px;bottom:10px;z-index:1;box-shadow:0 3px 14px #0007}
+.bar{height:4px;border-radius:9px;background:#ffffff2e;margin-top:9px;overflow:hidden}
+.bar i{display:block;height:100%;background:var(--rose)}
+
+.show{background:var(--c);min-height:80vh;padding-block:20px 60px}
+.back{display:inline-flex;align-items:center;gap:8px;min-height:44px;font-weight:700;text-decoration:none}
+.two{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(24px,4vw,60px);margin-top:10px;align-items:start}
+.side{position:sticky;top:90px}
+.side img{width:100%;border-radius:12px;max-height:56vh;object-fit:cover}
+.side h2{margin-top:18px}
+.side p{margin-top:8px;color:#ffffffde}
+ul{list-style:none;margin:0;padding:0}
+.ep{display:grid;grid-template-columns:46px minmax(0,1fr) auto;gap:4px 16px;padding:18px 0;border-bottom:1px solid var(--line);align-items:start}
+.ep h3{font-size:21px;line-height:1.2}
+.ep small{display:block;font-size:15px;color:#ffffffc2;margin-top:3px}
+.ep p{font-size:16px;margin-top:6px;color:#ffffffe0}
+.ep.on h3{color:var(--rose)}
+.parts{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.parts button{min-height:36px;padding:0 13px;border-radius:99px;border:1px solid #ffffff4d;font-size:15px}
+.parts button:hover{border-color:var(--rose)}
+.parts .on{background:var(--rose);border-color:var(--rose);color:var(--on);font-weight:700}
+.chk{display:flex;gap:8px;align-items:center;font-size:15px;min-height:44px}
+.ep.ok h3,.ep.ok p{opacity:.68}
+#found{padding-block:30px 60px;min-height:70vh}
+.none{padding:30px 0;color:var(--soft)}
+
+#pl{position:fixed;inset:auto 0 0;z-index:9;background:#2b1429;border-top:1px solid var(--line);padding-block:10px calc(10px + env(safe-area-inset-bottom,0px));box-shadow:0 -10px 30px #0006}
+#pl .in{display:grid;grid-template-columns:56px minmax(0,1fr) auto;gap:4px 16px;align-items:center}
+#pl img{width:56px;height:56px;border-radius:8px;object-fit:cover}
+#pt{font:700 18px/1.2 Alegreya,Georgia,serif;display:block;text-decoration:none;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#ps{font-size:15px;color:var(--soft);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ctl{display:flex;gap:6px;align-items:center}
+.ctl button:not(.play),#rate{min-width:44px;height:44px;border-radius:99px;font-weight:700;font-size:15px}
+.ctl button:not(.play):hover{background:var(--field)}
+#rate{background:var(--field);border:0;padding:0 8px}
+.time{grid-column:1/-1;display:flex;gap:12px;align-items:center;font-size:14px;font-variant-numeric:tabular-nums}
+#seek{flex:1;height:26px;accent-color:var(--rose);margin:0}
+#err{grid-column:1/-1;color:#ffc9b0;font-size:15px}
+
+@media(max-width:1000px){.grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:820px){.two{grid-template-columns:minmax(0,1fr)}.side{position:static}.side img{max-height:44vh}}
+@media(max-width:700px){
+.grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:26px 14px}.card:first-child .pic{flex:none}.card h3{font-size:19px}
+.card p:not(.meta){display:none}.card:first-child p{display:block}
+.hero{min-height:62vh}.hero>img{object-position:42% 25%}
+nav .in{gap:0 18px}#q{flex-basis:100%;order:9}nav label{margin-inline-start:auto}
+.ep{grid-template-columns:46px minmax(0,1fr)}.chk{grid-column:2}
+#pl .in{grid-template-columns:48px minmax(0,1fr) auto;gap:4px 12px}#pl img{width:48px;height:48px}
+.ctl{gap:0}#prev,#next,#rate{display:none}}
+@media(max-width:380px){nav .in{gap:0 13px}nav a,nav label{font-size:15px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<main>
+<div id="home">
+  <div class="hero in">
+    <img src="https://luisfader.github.io/radiofader/ru/studio.webp" alt="El equipo de Radio Fader reunido en el estudio" fetchpriority="high">
+    <div><h1>Mis programas</h1><p id="sum">Radio Fader en español, italiano y ruso</p><button class="cta" id="resume" hidden></button></div>
+  </div>
+</div>
+<nav><div class="in">
+  <a href="#es">Español</a><a href="#it">Italiano</a><a href="#ru">Русский</a>
+  <input id="q" type="search" placeholder="Buscar programa o episodio" aria-label="Buscar programa o episodio">
+  <label><input type="checkbox" id="todo"> Sin revisar</label>
+</div></nav>
+<div id="view"><p class="in none">Cargando los programas…</p></div>
+</main>
+
+<section id="pl" aria-label="Reproductor" hidden><div class="in">
+  <img id="pi" alt=""><div><a id="pt" href="#"></a><div id="ps"></div></div>
+  <div class="ctl">
+    <button id="prev" aria-label="Episodio o parte anterior">Ant.</button>
+    <button id="b15" aria-label="Retroceder 15 segundos">−15</button>
+    <button class="play" id="pp" aria-label="Reproducir o pausar"></button>
+    <button id="f30" aria-label="Avanzar 30 segundos">+30</button>
+    <button id="next" aria-label="Parte o episodio siguiente">Sig.</button>
+    <select id="rate" aria-label="Velocidad"><option value="1">1×</option><option value="1.25">1,25×</option><option value="1.5">1,5×</option><option value="2">2×</option></select>
+  </div>
+  <div class="time"><span id="t0">0:00</span><input id="seek" type="range" min="0" max="1" step="1" value="0" aria-label="Posición"><span id="t1">0:00</span></div>
+  <div id="err" role="alert" hidden></div>
+</div></section>
+<audio id="au" preload="metadata"></audio>
+
+<script>
+{
+const SITE='https://luisfader.github.io/radiofader/';
+const LANGS={es:'Español',it:'Italiano',ru:'Русский'};
+const STUDIO={es:'es/studio.webp',it:'it/studio.webp',ru:'ru/studio.webp'};
+// [idioma, serie del catálogo, ilustración, descripción, encuadre]
+const SHOWS=[
+['es','Mundo Literario','es/art/radio-03.webp','Los grandes libros y quienes los escribieron.'],
+['es','Noche misteriosa','ru/art/misterio-04.webp','Mitos, leyendas y enigmas para la medianoche.'],
+['es','Tradición','tango/art/tradicion-fogon.webp','Folklore y tradición argentina junto al fogón.'],
+['es','Páginas al aire','es/art/musica-04.webp','Novelas e historias contadas en voz alta.'],
+['es','La clase de español','es/art/radio-01.webp','Con Silvana e Irina, para alumnos rusos.'],
+['it','Notte di Mistero','it/art/mistero-02.webp','Alice abre las puertas de lo desconocido.'],
+['it','Radioromanzo','it/art/onde-04.webp','Novelas enteras, capítulo a capítulo.'],
+['it','Artefatti','it/art/locandine/artefatti.jpg','Roberto y los misterios de la arqueología.','100% 50%'],
+['it','Pagine in onda','it/art/laguna-03.webp','Conversaciones sobre las novelas.'],
+['it','Mondo letterario','it/art/citta-02.webp','La historia detrás de los grandes libros.'],
+['it','Filosofia in onda','it/art/mistero-04.webp','Preguntas grandes, palabras simples.'],
+['it','A tavola con Lucrezia','it/art/locandine/a-tavola-con-lucrezia.jpg','La cocina italiana contada por Lucrezia.','20% 50%'],
+['it','Leggiamo in italiano','it/art/citta-04.webp','Lectura lenta para aprender italiano.'],
+['it','Lezione di italiano','it/art/locandine/lezione-di-italiano.jpg','Clases breves para alumnos rusos.','20% 50%'],
+['it','La squadra invincibile','it/art/la-squadra-invincibile.jpg','Fútbol, espías y amistad.','50% 62%'],
+['it','Maschera di Venezia · audioromanzo','it/art/venezia-01.webp','Audionovela en lecturas graduadas B1.'],
+['it','Pagine della storia','it/art/venezia-04.webp','Episodios de la historia de Italia.'],
+['ru','Таинственная ночь','ru/art/misterio-03.webp','Noche misteriosa, con Alicia.'],
+['ru','Страницы в эфире','ru/art/ondas-03.webp','Páginas al aire: las novelas, comentadas.'],
+['ru','Литературный понедельник','ru/art/misterio-02.webp','Lunes literario: libros y escritores.'],
+['ru','Аргентинские ноты','tango/art/alicia-bandoneon.webp','Notas argentinas: lo que pocos cuentan del país.'],
+['ru','Аудиороман «Волны любви»','onde/art/q-ciudad-02.webp','La novela «Ondas de amor», leída por capítulos.'],
+['ru','Ночные страницы','ru/art/misterio-01.webp','Páginas nocturnas sobre los libros de Robert Fader.'],
+['ru','Час размышлений','onde/art/natalia-03.webp','La hora de las reflexiones.'],
+['ru','Культурное путешествие','es/art/viajes-02.webp','Viaje cultural, con Alicia Gómez.'],
+['ru','Сияющий горизонт','ru/art/norte-04.webp','La novela «Horizonte resplandeciente».'],
+['ru','La squadra invincibile','it/art/la-squadra-invincibile.jpg','La novela para aprender italiano, en ruso.','50% 62%'],
+['ru','English on Radio Fader','ru/art/english-on-radio-fader.jpg','Clases de inglés para rusos.'],
+['ru','Осторожно, спойлер!','ru/art/programas/ostorozhno-spojler.jpg','Cuidado, spoiler: tramas y desenlaces.'],
+['ru','Музыкальный вторник','ru/art/estudio-03.webp','Martes musical.'],
+['ru','Горячий эфир','ru/art/programas/goryachij-efir.jpg','Debates políticos en broma.'],
+['ru','Идеи для завтрака','ru/art/programas/idei-dlya-zavtraka.jpg','Ideas para el desayuno.'],
+['ru','Особые выпуски','ru/art/estudio-01.webp','Entrevistas y emisiones especiales.'],
+];
+const ALIAS={'ru|Подкаст':'Особые выпуски','ru|Radio Fader':'Особые выпуски'};
+const HIDE=/^ot-portovyh/;           // retirado: no se muestra nunca
+const $=i=>document.getElementById(i), esc=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt()+';');
+const ic={play:'<svg width="20" height="20" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path d="M5 2.5v15l12.5-7.5z"/></svg>',pause:'<svg width="20" height="20" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path d="M4 3h4v14H4zM12 3h4v14h-4z"/></svg>'};
+const mmss=s=>{s=Math.max(0,Math.round(s||0));const h=s/3600|0,m=(s%3600)/60|0;return(h?h+':'+String(m).padStart(2,'0'):m)+':'+String(s%60).padStart(2,'0')};
+const human=s=>{const m=Math.max(1,Math.round(s/60));return m<60?m+' min':(m/60|0)+' h'+(m%60?' '+m%60+' min':'')};
+const plural=(n,a,b)=>n+' '+(n===1?a:b);
+const norm=s=>s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'');
+
+const KEY='mis-programas';
+let S={done:{},pos:{},last:null,rate:1};
+try{S=Object.assign(S,JSON.parse(localStorage.getItem(KEY)||'{}'))}catch{}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch{}};
+
+let shows=[],eps={};
+const build=d=>{
+  const seen=new Set(),by=new Map();
+  const put=e=>{
+    if(!LANGS[e.lang]||HIDE.test(e.id)||seen.has(e.id))return;seen.add(e.id);
+    const name=ALIAS[e.lang+'|'+e.series]||e.series||'Radio Fader',k=e.lang+'|'+name,sp=d.split[e.id]||{};
+    const parts=e.parts||sp.parts||[{src:e.src,duration:e.duration}];
+    const ep={...e,parts,show:k,label:sp.partLabel,start:sp.partStart||1,total:parts.reduce((a,p)=>a+(p.duration||0),0)};
+    by.has(k)||by.set(k,[]);by.get(k)[e.intro?'unshift':'push'](ep);
+  };
+  d.episodes.forEach(put);d.extras.forEach(put);
+  const mk=(l,n,art,desc,pos)=>{const k=l+'|'+n,list=by.get(k);if(!list)return;by.delete(k);
+    if(n==='Notte di Mistero')list.sort((a,b)=>(b.intro||0)-(a.intro||0)||a.id.localeCompare(b.id));
+    return{k,lang:l,name:n,art:SITE+art,desc,pos:pos||'50% 30%',list}};
+  shows=SHOWS.map(s=>mk(...s)).filter(Boolean);
+  for(const k of[...by.keys()]){const[l,...n]=k.split('|');shows.push(mk(l,n.join('|'),STUDIO[l],'Programa nuevo.'))}
+  eps={};shows.forEach(s=>s.list.forEach(e=>eps[e.id]=Object.assign(e,{s})));
+};
+const url=s=>'#p/'+encodeURIComponent(s.k);
+const real=s=>s.list.filter(e=>!e.intro);
+const issue=e=>e.issue&&norm(e.issue)!==norm(e.title)?e.issue:'';
+
+const card=s=>{const r=real(s),n=r.filter(e=>S.done[e.id]).length;return`<article class="card">
+<div class="pic"><img src="${esc(s.art)}" alt="" loading="lazy" style="object-position:${s.pos}"><button class="play" data-show="${esc(s.k)}" aria-label="Escuchar ${esc(s.name)}">${ic.play}</button></div>
+<h3><a href="${url(s)}" lang="${s.lang}">${esc(s.name)}</a></h3><p>${esc(s.desc)}</p>
+<p class="meta">${plural(r.length,'episodio','episodios')} · ${human(r.reduce((a,e)=>a+e.total,0))}${n?` · ${n===r.length?'todo revisado':plural(n,'revisado','revisados')}`:''}</p>
+${n?`<div class="bar"><i style="width:${n/r.length*100}%"></i></div>`:''}</article>`};
+
+const row=(e,withShow)=>{const on=cur&&cur.id===e.id;return`<li class="ep${on?' on':''}${S.done[e.id]?' ok':''}" data-ep="${esc(e.id)}">
+<button class="play" data-play="${esc(e.id)}" aria-label="Escuchar ${esc(e.title)}">${on&&!au.paused?ic.pause:ic.play}</button>
+<div lang="${e.lang}"><h3>${esc(e.title)}</h3><small>${[withShow&&e.s.name,mmss(e.total),!withShow&&issue(e)].filter(Boolean).map(esc).join(' · ')}</small>
+${e.desc?`<p>${esc(e.desc)}</p>`:''}
+${e.parts.length>1?`<div class="parts">${e.parts.map((p,i)=>`<button data-play="${esc(e.id)}" data-part="${i}" class="${on&&part===i?'on':''}">${{it:e.label==='capitolo'?'Capitolo':'Parte',es:'Parte',ru:'Часть'}[e.lang]} ${i+e.start}</button>`).join('')}</div>`:''}</div>
+<label class="chk"><input type="checkbox" data-done="${esc(e.id)}"${S.done[e.id]?' checked':''}> Revisado</label></li>`};
+
+const au=$('au');let cur=null,part=0,homeY=0,route='';
+const totals=()=>{
+  const all=shows.flatMap(real),n=all.filter(e=>S.done[e.id]).length;
+  $('sum').textContent=`${shows.length} programas y ${all.length} episodios en español, italiano y ruso${n?`. Revisaste ${n}.`:''}`;
+  const l=eps[S.last];$('resume').hidden=!l||!!cur;
+  if(l)$('resume').innerHTML=ic.play+`<span>Seguir con «${esc(l.title)}»</span>`;
+};
+const draw=()=>{
+  const q=norm($('q').value.trim()),todo=$('todo').checked,ok=e=>!todo||!S.done[e.id];
+  const h=decodeURIComponent(location.hash.slice(1)),s=h.startsWith('p/')&&shows.find(x=>x.k===h.slice(2));
+  $('home').hidden=!!(s||q);totals();
+  if(q){
+    const r=Object.values(eps).filter(e=>ok(e)&&norm([e.title,e.s.name,e.s.desc,e.issue,e.desc].join(' ')).includes(q));
+    $('view').innerHTML=`<div id="found" class="in"><h2>${r.length?plural(r.length,'episodio encontrado','episodios encontrados'):'Sin resultados'}</h2>${r.length?`<ul>${r.map(e=>row(e,1)).join('')}</ul>`:'<p class="none">Probá con otra palabra del título o del programa.</p>'}</div>`;
+  }else if(s){
+    const r=s.list.filter(ok),a=real(s);
+    $('view').innerHTML=`<div class="show ${s.lang}"><div class="in"><a class="back" href="#${s.lang}">← Todos los programas</a><div class="two">
+<div class="side"><img src="${esc(s.art)}" alt="" style="object-position:${s.pos}"><h2 lang="${s.lang}">${esc(s.name)}</h2><p>${esc(s.desc)}</p><p>${LANGS[s.lang]} · ${plural(a.length,'episodio','episodios')} · ${human(a.reduce((x,e)=>x+e.total,0))}</p></div>
+${r.length?`<ul>${r.map(e=>row(e)).join('')}</ul>`:'<p class="none">Ya revisaste todos los episodios de este programa.</p>'}</div></div></div>`;
+  }else{
+    $('view').innerHTML=Object.keys(LANGS).map(l=>{const L=shows.filter(x=>x.lang===l),v=L.filter(x=>real(x).some(ok));
+      return`<section class="lang ${l}" id="${l}"><div class="in"><header><h2>${LANGS[l]}</h2><p>${plural(L.length,'programa','programas')}, ${plural(L.flatMap(real).length,'episodio','episodios')}</p></header>${v.length?`<div class="grid">${v.map(card).join('')}</div>`:'<p>Ya revisaste todo en este idioma.</p>'}</div></section>`}).join('');
+  }
+};
+const go=()=>{
+  const h=location.hash.slice(1),p=h.startsWith('p/');
+  if(!route.startsWith('p/')&&p)homeY=lastY;
+  const back=route.startsWith('p/')&&!p;route=h;$('q').value='';draw();
+  if(p)scrollTo(0,0);else if(back&&homeY)scrollTo(0,homeY);else $(h)?.scrollIntoView();
+};
+let lastY=0;addEventListener('scroll',()=>{if(!location.hash.startsWith('#p/'))lastY=scrollY},{passive:true});
+addEventListener('hashchange',go);
+$('q').oninput=draw;$('todo').onchange=draw;
+
+const before=()=>cur.parts.slice(0,part).reduce((a,p)=>a+(p.duration||0),0);
+const tick=()=>{if(!cur)return;const t=before()+(au.currentTime||0);$('seek').max=Math.max(1,Math.round(cur.total));if(!drag)$('seek').value=t;$('t0').textContent=mmss(drag?+$('seek').value:t);$('t1').textContent=mmss(cur.total)};
+const face=()=>{$('pp').innerHTML=au.paused?ic.play:ic.pause;document.querySelectorAll('[data-ep]').forEach(li=>{const on=cur&&li.dataset.ep===cur.id;li.classList.toggle('on',!!on);li.querySelector('.play').innerHTML=on&&!au.paused?ic.pause:ic.play;li.querySelectorAll('[data-part]').forEach(b=>b.classList.toggle('on',!!on&&+b.dataset.part===part))})};
+let drag=false,want=0;
+const load=(e,p,t,play=true)=>{
+  cur=e;part=Math.min(p,e.parts.length-1);want=t||0;S.last=e.id;S.pos[e.id]=[part,want];save();
+  $('err').hidden=true;au.src=e.parts[part].src;au.playbackRate=au.defaultPlaybackRate=S.rate;
+  $('pl').hidden=false;$('pi').src=e.s.art;$('pi').style.objectPosition=e.s.pos;$('pt').textContent=e.title;$('pt').href=url(e.s);
+  $('ps').textContent=e.s.name+(e.parts.length>1?` · ${part+1} de ${e.parts.length}`:'');
+  if('mediaSession'in navigator&&window.MediaMetadata)navigator.mediaSession.metadata=new MediaMetadata({title:e.title,artist:e.s.name,artwork:[{src:e.s.art}]});
+  if(play)au.play().catch(()=>{});tick();face();totals();
+};
+const start=id=>{const e=eps[id];if(!e)return;const p=S.pos[id]||[0,0];load(e,p[0],p[1])};
+const jump=t=>{t=Math.max(0,Math.min(t,cur.total-1));let i=0;while(i<cur.parts.length-1&&t>=cur.parts[i].duration){t-=cur.parts[i].duration;i++}
+  if(i===part&&au.readyState)au.currentTime=t;else load(cur,i,t,!au.paused)};
+const step=d=>{if(cur.parts[part+d])return load(cur,part+d,0);const l=cur.s.list,n=l[l.findIndex(x=>x.id===cur.id)+d];if(n)load(n,d<0?n.parts.length-1:0,0)};
+au.onloadedmetadata=()=>{if(want)au.currentTime=want;want=0;if(isFinite(au.duration)){cur.parts[part].duration=au.duration;cur.total=cur.parts.reduce((a,p)=>a+(p.duration||0),0)}tick()};
+let saved=0;au.ontimeupdate=()=>{tick();if(!want&&au.currentTime&&Math.abs(au.currentTime-saved)>4){saved=au.currentTime;S.pos[cur.id]=[part,saved];save()}};
+au.onplay=au.onpause=face;
+au.onended=()=>{if(cur.parts[part+1])return load(cur,part+1,0);S.done[cur.id]=1;S.pos[cur.id]=[0,0];save();const id=cur.id;document.querySelectorAll('[data-done]').forEach(c=>{if(c.dataset.done===id){c.checked=true;c.closest('.ep').classList.add('ok')}});step(1)};
+au.onerror=()=>{$('err').textContent='Este audio no se pudo cargar. Revisá la conexión o el archivo: '+decodeURIComponent(au.src.split('/').pop());$('err').hidden=false;face()};
+const toggle=()=>au.paused?au.play().catch(()=>{}):au.pause();
+$('pp').onclick=toggle;$('b15').onclick=()=>jump(before()+au.currentTime-15);$('f30').onclick=()=>jump(before()+au.currentTime+30);
+$('prev').onclick=()=>step(-1);$('next').onclick=()=>step(1);
+$('seek').oninput=()=>{drag=true;tick()};$('seek').onchange=()=>{drag=false;jump(+$('seek').value)};
+$('rate').value=S.rate;$('rate').onchange=()=>{S.rate=au.playbackRate=au.defaultPlaybackRate=+$('rate').value;save()};
+$('resume').onclick=()=>start(S.last);
+if('mediaSession'in navigator)for(const[a,f]of[['play',toggle],['pause',toggle],['previoustrack',()=>step(-1)],['nexttrack',()=>step(1)],['seekbackward',()=>$('b15').click()],['seekforward',()=>$('f30').click()]])try{navigator.mediaSession.setActionHandler(a,f)}catch{}
+$('view').onclick=ev=>{
+  const b=ev.target.closest('button');if(!b)return;
+  if(b.dataset.show){const s=shows.find(x=>x.k===b.dataset.show),r=real(s);start((r.find(e=>!S.done[e.id])||r[0]).id)}
+  else if(b.dataset.part)load(eps[b.dataset.play],+b.dataset.part,0);
+  else if(b.dataset.play)cur&&cur.id===b.dataset.play?toggle():start(b.dataset.play);
+};
+$('view').onchange=ev=>{const id=ev.target.dataset.done;if(!id)return;if(ev.target.checked)S.done[id]=1;else delete S.done[id];save();ev.target.closest('.ep').classList.toggle('ok',ev.target.checked);totals()};
+
+// Primero la copia guardada; después, el catálogo vivo de las radios (los episodios nuevos aparecen solos).
+const json=async u=>{const r=await fetch(u,{cache:'no-cache'});if(!r.ok)throw Error(u);return r.json()};
+(async()=>{
+  let d;try{d=await json('datos.json')}catch{$('view').innerHTML='<p class="in none">No se pudo cargar la lista. Recargá la página.</p>';return}
+  build(d);go();
+  try{
+    const[c,...st]=await Promise.all([json(SITE+'catalog/podcasts.json'),...['ru','es','it','onde'].map(s=>json(SITE+`stations/${s}/station.json`))]);
+    const split={...d.split};st.forEach(s=>Object.assign(split,s.podcasts?.split));
+    const ids=new Set(c.episodes.map(e=>e.id));
+    const sig=()=>JSON.stringify(Object.values(eps).map(e=>[e.id,e.title,e.issue,e.desc,e.parts.map(p=>p.src)])),old=sig();
+    const keep=cur&&cur.id;
+    build({...d,split,episodes:[...c.episodes,...d.episodes.filter(e=>!ids.has(e.id))]});
+    if(keep&&eps[keep]){eps[keep].parts=cur.parts;eps[keep].total=cur.total;cur=eps[keep]}
+    if(sig()!==old)draw();
+  }catch{}
+})();
+}
+</script>
+</body>
+</html>
